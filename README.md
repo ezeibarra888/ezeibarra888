@@ -128,10 +128,6 @@
 
 <div align="center">
 
-<img src="assets/pato.png" width="118" alt="Pato con mascara de doctor de la peste tecleando en una notebook">
-
-<sub><code>el pato audita los commits antes que vos</code></sub>
-
 ```
 root@secnode:~# logout
 [ sesión finalizada ]  ·  no dejes puertos abiertos  ·  exit 0
