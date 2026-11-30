@@ -45,9 +45,9 @@
   .cur{animation:blink 1.05s step-end infinite}
   @keyframes dash{to{stroke-dashoffset:-400}}
   .wire{animation:dash 9s linear infinite}
-  @keyframes pato{0%{opacity:0}8%{opacity:0}10%{opacity:.9}11%{opacity:.15}12.5%{opacity:.95}14%{opacity:.8}60%{opacity:.8}62%{opacity:.25}63.5%{opacity:.7}66%{opacity:0}100%{opacity:0}}
+  @keyframes pato{0%,100%{opacity:.78}17%{opacity:.78}18%{opacity:.28}19%{opacity:.92}20%{opacity:.55}21%{opacity:.8}53%{opacity:.8}54%{opacity:.3}55%{opacity:.88}56%{opacity:.78}82%{opacity:.78}83%{opacity:.45}84%{opacity:.82}}
   .pato{animation:pato 13s linear infinite}
-  @keyframes patoj{0%,100%{transform:translate(0,0)}11%{transform:translate(-2px,1px)}12%{transform:translate(2px,-1px)}62%{transform:translate(2px,0)}63%{transform:translate(-2px,0)}}
+  @keyframes patoj{0%,100%{transform:translate(0,0)}18%{transform:translate(-2px,1px)}19%{transform:translate(2px,-1px)}54%{transform:translate(2px,0)}55%{transform:translate(-2px,0)}83%{transform:translate(-1px,1px)}}
   .patoj{animation:patoj 13s steps(1,end) infinite}
   @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
   .pulse{animation:pulse 2.4s ease-in-out infinite}
