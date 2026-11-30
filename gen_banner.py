@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import base64
 import io, os, random, sys
 from xml.sax.saxutils import escape
 D = sys.argv[1]
@@ -25,7 +26,12 @@ while x < W:
     )
     x += random.randint(17, 30)
 
-svg = u'''<svg xmlns="http://www.w3.org/2000/svg" width="%(W)d" height="%(H)d" viewBox="0 0 %(W)d %(H)d" role="img" aria-labelledby="t d">
+# el pato va embebido en base64: un <img> de GitHub no carga archivos externos desde el SVG
+PATO = base64.b64encode(open(os.path.join(D, "assets", "pato-verde.png"), "rb").read()).decode("ascii")
+PW, PH = 178, 150
+PX, PY = 714, 54
+
+svg = u'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="%(W)d" height="%(H)d" viewBox="0 0 %(W)d %(H)d" role="img" aria-labelledby="t d">
 <title id="t">Eze Ibarra</title>
 <desc id="d">Banner animado: lluvia de caracteres, titulo con efecto glitch y linea de escaneo sobre fondo oscuro.</desc>
 <defs>
@@ -42,6 +48,10 @@ svg = u'''<svg xmlns="http://www.w3.org/2000/svg" width="%(W)d" height="%(H)d" v
   </linearGradient>
   <filter id="glow" x="-30%%" y="-60%%" width="160%%" height="260%%">
     <feGaussianBlur stdDeviation="3.4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="duck" x="-25%%" y="-25%%" width="150%%" height="150%%">
+    <feGaussianBlur stdDeviation="2.6" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <filter id="soft" x="-30%%" y="-60%%" width="160%%" height="260%%">
@@ -68,6 +78,10 @@ svg = u'''<svg xmlns="http://www.w3.org/2000/svg" width="%(W)d" height="%(H)d" v
   .cur{animation:blink 1.05s step-end infinite}
   @keyframes dash{to{stroke-dashoffset:-400}}
   .wire{animation:dash 9s linear infinite}
+  @keyframes pato{0%%{opacity:0}8%%{opacity:0}10%%{opacity:.9}11%%{opacity:.15}12.5%%{opacity:.95}14%%{opacity:.8}60%%{opacity:.8}62%%{opacity:.25}63.5%%{opacity:.7}66%%{opacity:0}100%%{opacity:0}}
+  .pato{animation:pato 13s linear infinite}
+  @keyframes patoj{0%%,100%%{transform:translate(0,0)}11%%{transform:translate(-2px,1px)}12%%{transform:translate(2px,-1px)}62%%{transform:translate(2px,0)}63%%{transform:translate(-2px,0)}}
+  .patoj{animation:patoj 13s steps(1,end) infinite}
   @keyframes pulse{0%%,100%%{opacity:.35}50%%{opacity:1}}
   .pulse{animation:pulse 2.4s ease-in-out infinite}
 </style>
@@ -75,6 +89,9 @@ svg = u'''<svg xmlns="http://www.w3.org/2000/svg" width="%(W)d" height="%(H)d" v
   <rect width="%(W)d" height="%(H)d" fill="url(#vig)"/>
   <rect width="%(W)d" height="%(H)d" fill="url(#grid)" opacity="0.35"/>
   <g filter="url(#soft)">%(COLS)s</g>
+  <g class="patoj"><g class="pato">
+    <image xlink:href="data:image/png;base64,%(PATO)s" href="data:image/png;base64,%(PATO)s" x="%(PX)d" y="%(PY)d" width="%(PW)d" height="%(PH)d" filter="url(#duck)"/>
+  </g></g>
   <rect class="scan" x="0" y="0" width="%(W)d" height="70" fill="url(#scan)" opacity="0.13"/>
   <path class="wire" d="M0 196 H %(W)d" stroke="#00ff9c" stroke-width="1" stroke-dasharray="3 9" opacity="0.4" fill="none"/>
   <path class="wire" d="M0 24 H %(W)d" stroke="#00ff9c" stroke-width="1" stroke-dasharray="3 9" opacity="0.25" fill="none"/>
@@ -96,7 +113,8 @@ svg = u'''<svg xmlns="http://www.w3.org/2000/svg" width="%(W)d" height="%(H)d" v
   <rect x="0.5" y="0.5" width="%(W1)d" height="%(H1)d" rx="10" fill="none" stroke="#124d3a" stroke-width="1"/>
 </g>
 </svg>
-''' % dict(W=W, H=H, W1=W-1, H1=H-1, MONO=MONO, COLS="".join(cols), X1=W-16, X2=W-46)
+''' % dict(W=W, H=H, W1=W-1, H1=H-1, MONO=MONO, COLS="".join(cols), X1=W-16, X2=W-46,
+           PATO=PATO, PW=PW, PH=PH, PX=PX, PY=PY)
 
 io.open(os.path.join(D, "assets", "banner.svg"), "w", encoding="utf-8").write(svg)
 print("banner.svg", len(svg), "bytes")
